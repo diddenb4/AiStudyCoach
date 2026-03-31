@@ -20,6 +20,8 @@ Console.WriteLine("To change the mode use \"/mode \" followed by whatmode you wa
 
 while (true)
 {
+    Console.ForegroundColor = ConsoleColor.Magenta;
+
     Console.WriteLine();
     Console.WriteLine($"Current mode: {currentMode}");
 
@@ -28,6 +30,7 @@ while (true)
     Console.WriteLine("When you are finished exit using /exit");
     Console.WriteLine();
 
+    Console.ForegroundColor = ConsoleColor.Green;
     Console.Write("You: ");
 
     string? userInput = Console.ReadLine();
@@ -66,6 +69,7 @@ while (true)
 
         continue;
     }
+    Console.ForegroundColor = ConsoleColor.Red;
 
     Console.Write("Bot: ");
     await chat.AppendUserInput(userInput).StreamResponse(Console.Write);
